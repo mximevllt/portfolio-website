@@ -84,13 +84,12 @@ const projects = [
   {
     slug: "clocher-saint-louis",
     title: "Clocher Saint-Louis",
-    badge: "Octobre 2026",
-    badgeMobile: "10/26",
-    note: "plus d'informations à venir",
+    suffix: "- Toulon",
+    href: "clocher-saint-louis.html",
     images: [
-      { file: "Clocher Saint-Louis - Entree.png", orientation: "landscape" },
-      { file: "Clocher Saint-Louis - Chambre.png", orientation: "landscape" },
-      { file: "Clocher Saint-Louis - WC.png", orientation: "portrait" }
+      { file: "/assets/clocher-saint-louis/salon.jpg", orientation: "landscape" },
+      { file: "/assets/clocher-saint-louis/entree.jpg", orientation: "portrait" },
+      { file: "/assets/clocher-saint-louis/bain-nord.jpg", orientation: "portrait" }
     ]
   },
   {
