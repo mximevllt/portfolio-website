@@ -56,27 +56,49 @@
   height: auto;
 }
 
+.clocher-page .site-header {
+  position: absolute;
+  background: linear-gradient(180deg, #211712cf, transparent);
+}
+
 .clocher-hero {
+  position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
-  margin-top: calc(var(--nav-height) + clamp(20px, 3vw, 48px));
+  align-items: end;
+  min-height: clamp(530px, 85svh, 960px);
+  isolation: isolate;
   background: var(--pralong-ink);
   color: var(--pralong-cream);
 }
 
 .clocher-hero > figure {
-  min-width: 0;
-  align-self: stretch;
+  position: absolute;
+  inset: 0;
+  z-index: -2;
 }
 
 .clocher-page .clocher-hero > figure img {
   height: 100%;
   object-fit: cover;
+  object-position: 55% 52%;
+}
+
+.clocher-hero::after {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(21deg, #211712ec, #21171244 45%, transparent 66%);
+  content: "";
 }
 
 .clocher-hero__title {
-  align-self: center;
-  padding: clamp(28px, 4vw, 60px);
+  width: min(calc(100% - var(--clocher-edge) * 2), 1280px);
+  margin-inline: auto;
+  padding-bottom: clamp(28px, 5vw, 80px);
+}
+
+.clocher-page .clocher-hero__title p {
+  max-width: 39ch;
 }
 
 .clocher-signature {
@@ -96,7 +118,6 @@
   white-space: nowrap;
 }
 
-.clocher-hero__title a,
 .clocher-plan__link {
   display: inline-flex;
   gap: 12px;
@@ -138,9 +159,8 @@
   padding-inline: clamp(0px, 3vw, 48px) 0;
 }
 
-.clocher-page .clocher-entry__detail {
-  max-width: 240px;
-  margin-top: 24px;
+.clocher-page .clocher-entry > figure {
+  width: min(100%, 460px);
 }
 
 .clocher-section-head,
@@ -149,13 +169,36 @@
 }
 
 .clocher-light__photos {
-  grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
-  align-items: end;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: clamp(12px, 1.8vw, 26px);
+  align-items: start;
 }
 
-.clocher-light__detail figcaption,
-.clocher-light__main figcaption {
-  margin-bottom: 0;
+.clocher-light__dawn {
+  grid-column: 1 / span 4;
+  grid-row: 1;
+  align-self: end;
+}
+
+.clocher-page .clocher-light__dawn img {
+  aspect-ratio: 1;
+  object-fit: cover;
+  object-position: 50% 49%;
+}
+
+.clocher-light__main {
+  grid-column: 5 / -1;
+  grid-row: 1 / span 2;
+}
+
+.clocher-light__detail {
+  grid-column: 2 / span 3;
+  grid-row: 2;
+}
+
+.clocher-living {
+  margin-top: clamp(28px, 5vw, 64px);
+  align-items: end;
 }
 
 .clocher-piece {
@@ -187,8 +230,8 @@
 }
 
 .clocher-city__views {
-  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
-  align-items: end;
+  grid-template-columns: minmax(0, 0.66625fr) minmax(0, 1.50125fr);
+  align-items: start;
 }
 
 .clocher-page figcaption {
@@ -217,49 +260,70 @@
 }
 
 @media (max-width: 760px) {
-  .clocher-hero,
   .clocher-intro,
   .clocher-entry,
   .clocher-piece,
-  .clocher-city__views {
+  .clocher-living {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .clocher-hero__title {
-    padding: 26px 24px 20px;
+  .clocher-hero {
+    min-height: clamp(470px, 73svh, 650px);
+  }
+
+  .clocher-hero::after {
+    background: linear-gradient(0deg, #211712ec, #21171236 49%, transparent 70%);
   }
 
   .clocher-signature {
     width: min(64%, 205px);
   }
 
-  .clocher-page .clocher-hero > figure img {
-    height: auto;
-  }
-
   .clocher-entry__aside {
     padding: 0;
+    grid-row: 1;
   }
 
-  .clocher-page .clocher-entry__detail {
-    width: 62%;
+  .clocher-page .clocher-entry > figure {
+    width: min(100%, 360px);
+    justify-self: center;
   }
 
   .clocher-light__photos {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-    gap: 14px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
   }
 
   .clocher-light__main {
     grid-column: 1 / -1;
+    grid-row: 1;
   }
 
+  .clocher-light__dawn,
   .clocher-light__detail {
-    grid-column: 1 / span 4;
+    grid-column: auto;
+    grid-row: 2;
+    align-self: start;
+  }
+
+  .clocher-page .clocher-light__detail img {
+    aspect-ratio: 1;
+    object-fit: cover;
+  }
+
+  .clocher-city__views {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
   }
 
   .clocher-city__views > figure:first-child {
-    width: 72%;
+    grid-row: 2;
+    width: 70%;
+    justify-self: center;
+  }
+
+  .clocher-page .clocher-city__views img {
+    height: auto;
   }
 
   .clocher-page .clocher-plan {
