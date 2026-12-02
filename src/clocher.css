@@ -1,1 +1,132 @@
-.clocher-pair{display:grid;grid-template-columns:1fr 1fr;gap:24px;padding-top:1rem;padding-bottom:1rem}.clocher-pair figure{margin:0}.clocher-pair img{display:block;width:100%;height:auto}.clocher-page figcaption{font-size:.8rem;margin-top:.7rem;line-height:1.5}.clocher-final img{display:block;width:100%;max-height:85vh;object-fit:cover}.clocher-page .pralong-intro__text a{text-decoration:underline;text-underline-offset:.2em}@media(max-width:640px){.clocher-pair{grid-template-columns:1fr;gap:16px}}
+.clocher-page .pralong-hero {
+  overflow: hidden;
+  color: var(--pralong-cream);
+  background: var(--pralong-ink);
+}
+
+.clocher-page .pralong-hero__image img {
+  height: calc(100svh - var(--nav-height));
+  min-height: 0;
+  object-fit: cover;
+}
+
+.clocher-page .pralong-hero__image {
+  min-height: 0;
+}
+
+.clocher-page .pralong-hero__title {
+  bottom: clamp(32px, 7vw, 106px);
+}
+
+.clocher-page .clocher-signature {
+  width: min(100%, 620px);
+  aspect-ratio: 690 / 270;
+  margin: 18px 0;
+  background: currentColor;
+  mask: url('/assets/clocher-saint-louis/signature.png') center / contain no-repeat;
+}
+
+.clocher-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.clocher-entry,
+.clocher-pair,
+.clocher-naval {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(16px, 3vw, 48px);
+  align-items: start;
+}
+
+.clocher-entry {
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+  align-items: center;
+  margin-bottom: clamp(72px, 10vw, 160px);
+}
+
+.clocher-entry__aside .pralong-section-head {
+  margin: 0 0 24px;
+}
+
+.clocher-entry__detail {
+  width: min(75%, 360px);
+  margin-inline-start: auto !important;
+}
+
+.clocher-page .clocher-piece .clocher-naval {
+  gap: 14px;
+}
+
+.clocher-page figcaption {
+  margin-top: .7rem;
+  font-size: .8125rem;
+  line-height: 1.5;
+}
+
+.clocher-plan {
+  margin-top: clamp(76px, 11vw, 150px);
+}
+
+.clocher-plan figure {
+  width: min(100%, 1120px);
+  margin-inline: auto;
+}
+
+.clocher-plan img,
+.clocher-final img {
+  height: auto;
+}
+
+.clocher-page .clocher-final {
+  width: min(100% - 40px, 660px);
+  margin: 0 auto clamp(64px, 10vw, 130px);
+}
+
+.clocher-page .pralong-intro__text a {
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+@media (max-width: 620px) {
+  .clocher-page .pralong-hero {
+    min-height: 0;
+    padding-bottom: 0;
+  }
+
+  .clocher-page .pralong-hero::after {
+    display: block;
+    background: linear-gradient(0deg, #211712db, transparent 70%);
+  }
+
+  .clocher-page .pralong-hero__image img {
+    height: 69svh;
+  }
+
+  .clocher-page .pralong-hero__title {
+    position: absolute;
+    left: 20px;
+    bottom: 28px;
+    margin: 0;
+  }
+
+  .clocher-page .pralong-hero__title p,
+  .clocher-page .pralong-hero__title > span {
+    color: inherit;
+  }
+
+  .clocher-entry,
+  .clocher-pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.clocher-plan img[hidden] {
+  display: none;
+}
