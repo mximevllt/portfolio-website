@@ -1,4 +1,5 @@
 .clocher-page .pralong-hero {
+  min-height: calc(100svh - var(--nav-height));
   overflow: hidden;
   color: var(--pralong-cream);
   background: var(--pralong-ink);
@@ -85,7 +86,7 @@
 }
 
 .clocher-page .clocher-final {
-  width: min(100% - 40px, 660px);
+  width: min(100% - 40px, 440px, 49svh);
   margin: 0 auto clamp(64px, 10vw, 130px);
 }
 
