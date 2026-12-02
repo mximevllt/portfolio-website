@@ -1,28 +1,99 @@
-.clocher-page .pralong-hero {
-  min-height: calc(100svh - var(--nav-height));
-  overflow: hidden;
+.clocher-page {
+  --clocher-edge: clamp(20px, 5vw, 80px);
+  --clocher-gap: clamp(24px, 5vw, 76px);
+  --clocher-section: clamp(72px, 10vw, 150px);
+}
+
+.clocher-frame {
+  width: min(calc(100% - var(--clocher-edge) * 2), 1360px);
+  margin-inline: auto;
+}
+
+.clocher-section {
+  margin-block: var(--clocher-section);
+}
+
+.clocher-page main h2,
+.clocher-page main h3 {
+  margin: 0;
+  font-family: "Gambarino", Georgia, serif;
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: -.025em;
+}
+
+.clocher-page main h2 {
+  max-width: 24ch;
+  font-size: clamp(30px, 3.2vw, 48px);
+}
+
+.clocher-page main h3 {
+  font-size: clamp(23px, 2.2vw, 32px);
+}
+
+.clocher-copy,
+.clocher-entry__aside {
+  min-width: 0;
+}
+
+.clocher-page main p {
+  max-width: 60ch;
+  margin: 16px 0 0;
+  font-size: 1rem;
+  line-height: 1.65;
+}
+
+.clocher-page main .clocher-eyebrow {
+  margin: 0 0 12px;
+  color: #78533e;
+  font-size: .75rem;
+  font-weight: 600;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+
+.clocher-page main img {
+  height: auto;
+}
+
+.clocher-hero {
+  position: relative;
+  min-height: min(760px, calc(100svh - var(--nav-height)));
+  display: grid;
+  align-items: end;
+  isolation: isolate;
   color: var(--pralong-cream);
   background: var(--pralong-ink);
 }
 
-.clocher-page .pralong-hero__image img {
-  height: calc(100svh - var(--nav-height));
-  min-height: 0;
+.clocher-page .clocher-hero__photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   object-fit: cover;
+  object-position: center;
+  z-index: -2;
 }
 
-.clocher-page .pralong-hero__image {
-  min-height: 0;
+.clocher-hero::after {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(15deg, #211712e6, #2117124d 55%, transparent 85%);
+  content: "";
 }
 
-.clocher-page .pralong-hero__title {
-  bottom: clamp(32px, 7vw, 106px);
+.clocher-hero__title {
+  width: min(calc(100% - var(--clocher-edge) * 2), 1360px);
+  margin-inline: auto;
+  padding-block: 36px clamp(36px, 6vw, 82px);
 }
 
-.clocher-page .clocher-signature {
-  width: min(100%, 620px);
+.clocher-signature {
+  width: min(100%, 560px);
   aspect-ratio: 690 / 270;
-  margin: 18px 0;
+  margin: 0;
   background: currentColor;
   mask: url('/assets/clocher-saint-louis/signature.png') center / contain no-repeat;
 }
@@ -31,103 +102,127 @@
   position: absolute;
   width: 1px;
   height: 1px;
-  padding: 0;
   overflow: hidden;
   clip-path: inset(50%);
   white-space: nowrap;
 }
 
+.clocher-page main .clocher-hero__title p {
+  max-width: 44ch;
+  font-size: clamp(1rem, 1.35vw, 1.2rem);
+}
+
+.clocher-intro,
 .clocher-entry,
+.clocher-piece,
 .clocher-pair,
-.clocher-naval {
+.clocher-light__photos {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(16px, 3vw, 48px);
+  gap: var(--clocher-gap);
   align-items: start;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.clocher-intro .clocher-copy > :first-child {
+  margin-top: 0;
 }
 
 .clocher-entry {
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
   align-items: center;
-  margin-bottom: clamp(72px, 10vw, 160px);
 }
 
-.clocher-entry__aside .pralong-section-head {
-  margin: 0 0 24px;
+.clocher-entry__aside {
+  padding-block: 8px;
 }
 
-.clocher-entry__detail {
-  width: min(75%, 360px);
-  margin-inline-start: auto !important;
+.clocher-page .clocher-entry__detail {
+  width: min(70%, 310px);
+  margin: 28px 0 0;
 }
 
-.clocher-page .clocher-piece .clocher-naval {
-  gap: 14px;
+.clocher-section-head,
+.clocher-light > header {
+  margin-bottom: clamp(24px, 4vw, 48px);
+}
+
+.clocher-light__photos {
+  grid-template-columns: minmax(0, 3fr) minmax(0, 1fr);
+  align-items: end;
+}
+
+.clocher-piece {
+  align-items: center;
+  margin-top: clamp(36px, 6vw, 80px);
+}
+
+.clocher-piece--naval {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.65fr);
+}
+
+.clocher-piece--naval .clocher-pair {
+  gap: clamp(12px, 2vw, 24px);
+}
+
+.clocher-north {
+  margin-top: clamp(36px, 6vw, 80px);
+}
+
+.clocher-city__views {
+  grid-template-columns: minmax(0, .8fr) minmax(0, 1fr);
+  align-items: end;
+}
+
+.clocher-city__views figure:first-child {
+  width: min(100%, 440px);
 }
 
 .clocher-page figcaption {
-  margin-top: .7rem;
+  margin-top: 9px;
+  color: #645550;
   font-size: .8125rem;
   line-height: 1.5;
 }
 
-.clocher-plan {
-  margin-top: clamp(76px, 11vw, 150px);
-}
-
 .clocher-plan figure {
   width: min(100%, 1120px);
-  margin-inline: auto;
-}
-
-.clocher-plan img,
-.clocher-final img {
-  height: auto;
-}
-
-.clocher-page .clocher-final {
-  width: min(100% - 40px, 440px, 49svh);
-  margin: 0 auto clamp(64px, 10vw, 130px);
-}
-
-.clocher-page .pralong-intro__text a {
-  text-decoration: underline;
-  text-underline-offset: .2em;
-}
-
-@media (max-width: 620px) {
-  .clocher-page .pralong-hero {
-    min-height: 0;
-    padding-bottom: 0;
-  }
-
-  .clocher-page .pralong-hero::after {
-    display: block;
-    background: linear-gradient(0deg, #211712db, transparent 70%);
-  }
-
-  .clocher-page .pralong-hero__image img {
-    height: 69svh;
-  }
-
-  .clocher-page .pralong-hero__title {
-    position: absolute;
-    left: 20px;
-    bottom: 28px;
-    margin: 0;
-  }
-
-  .clocher-page .pralong-hero__title p,
-  .clocher-page .pralong-hero__title > span {
-    color: inherit;
-  }
-
-  .clocher-entry,
-  .clocher-pair {
-    grid-template-columns: minmax(0, 1fr);
-  }
 }
 
 .clocher-plan img[hidden] {
   display: none;
+}
+
+.clocher-plan a {
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+@media (max-width: 760px) {
+  .clocher-intro,
+  .clocher-entry,
+  .clocher-piece,
+  .clocher-city__views {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .clocher-intro {
+    gap: 18px;
+  }
+
+  .clocher-hero {
+    min-height: min(520px, 68svh);
+  }
+
+  .clocher-light__photos {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .clocher-light__detail {
+    width: 48%;
+    justify-self: end;
+  }
+
+  .clocher-city__views figure:first-child {
+    width: min(100%, 320px);
+  }
 }
