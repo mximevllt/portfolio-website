@@ -59,7 +59,7 @@
 .clocher-hero {
   display: grid;
   grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
-  margin-top: clamp(24px, 4vw, 58px);
+  margin-top: calc(var(--nav-height) + clamp(20px, 3vw, 48px));
   background: var(--pralong-ink);
   color: var(--pralong-cream);
 }
