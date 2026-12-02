@@ -118,18 +118,6 @@
   white-space: nowrap;
 }
 
-.clocher-plan__link {
-  display: inline-flex;
-  gap: 12px;
-  align-items: center;
-  min-height: 44px;
-  margin-top: 18px;
-  color: inherit;
-  font-size: .875rem;
-  text-decoration: underline;
-  text-underline-offset: .26em;
-}
-
 .clocher-intro,
 .clocher-entry,
 .clocher-piece,
@@ -220,25 +208,14 @@
   gap: clamp(12px, 2vw, 24px);
 }
 
-.clocher-north {
-  margin-top: clamp(36px, 6vw, 80px);
-  align-items: end;
-}
-
-.clocher-north > figure:last-child {
-  width: min(100%, 320px);
+.clocher-page .clocher-north {
+  width: min(100%, 1120px);
+  margin: clamp(36px, 6vw, 80px) auto 0;
 }
 
 .clocher-city__views {
   grid-template-columns: minmax(0, 0.66625fr) minmax(0, 1.50125fr);
   align-items: start;
-}
-
-.clocher-page figcaption {
-  margin-top: 10px;
-  color: #645550;
-  font-size: .8125rem;
-  line-height: 1.5;
 }
 
 .clocher-page .clocher-plan {
@@ -253,10 +230,6 @@
 
 .clocher-plan img[hidden] {
   display: none;
-}
-
-.clocher-plan__link {
-  margin-top: 12px;
 }
 
 @media (max-width: 760px) {
@@ -312,18 +285,7 @@
   }
 
   .clocher-city__views {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 20px;
-  }
-
-  .clocher-city__views > figure:first-child {
-    grid-row: 2;
-    width: 70%;
-    justify-self: center;
-  }
-
-  .clocher-page .clocher-city__views img {
-    height: auto;
+    gap: 12px;
   }
 
   .clocher-page .clocher-plan {
