@@ -209,6 +209,10 @@
 }
 
 .clocher-page .clocher-north {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, .6667fr);
+  gap: var(--clocher-gap);
+  align-items: start;
   width: min(100%, 1120px);
   margin: clamp(36px, 6vw, 80px) auto 0;
 }
@@ -284,6 +288,7 @@
     object-fit: cover;
   }
 
+  .clocher-page .clocher-north,
   .clocher-city__views {
     gap: 12px;
   }
