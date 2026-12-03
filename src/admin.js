@@ -274,7 +274,46 @@ async function toggleLatestVisits() {
   await loadJourneys(latestDashboardData);
 }
 
+function renderDesignParadeVisits(data) {
+  const target = document.querySelector("[data-admin-design-parade]");
+  if (!target) return;
+
+  const leaves = new Map([...journeysByIp.values()].flat()
+    .filter(event => event.event_type === "leave" && event.page_session_id)
+    .map(event => [event.page_session_id, event]));
+  const visits = (data.latestEvents || []).filter(event => {
+    if (event.event_type === "leave") return false;
+    try {
+      return /^\/design-parade-2027(?:\.html|\/)?$/.test(
+        new URL(event.page_path || "", "https://portfolio.local").pathname
+      );
+    } catch {
+      return false;
+    }
+  }).sort((a, b) => eventTime(b) - eventTime(a));
+
+  target.innerHTML = visits.map(event => {
+    const leave = leaves.get(event.page_session_id);
+    const metadata = [
+      ["Langue", event.language], ["Fuseau horaire", event.timezone],
+      ["Écran", event.screen_size], ["Provenance", event.referrer],
+      ["Agent utilisateur", event.user_agent]
+    ].filter(([, value]) => value);
+    return `<tr data-design-parade-visit>
+      <td>${formatDate(event.visited_at)}</td>
+      <td>${escapeHtml(event.ip_address || event.ip_masked || "-")}</td>
+      <td>${clean(event.location_label)}</td>
+      <td>${clean(event.device_type)}</td>
+      <td>${clean(event.browser)}</td>
+      <td>${clean(event.page_title)}<br>${clean(formatPagePath(event.page_path))}</td>
+      <td>${clean(formatDuration(leave?.duration_seconds))}</td>
+      <td>${metadata.length ? `<details><summary>Informations</summary><dl>${metadata.map(([label, value]) => `<dt>${label}</dt><dd>${clean(value)}</dd>`).join("")}</dl></details>` : "-"}</td>
+    </tr>`;
+  }).join("") || '<tr><td colspan="8">Aucune visite Design Parade 2027 enregistrée.</td></tr>';
+}
+
 function renderRows(data) {
+  renderDesignParadeVisits(data);
   totalVisitorsNode.textContent = String(data.totalVisitors || 0);
   totalVisitsNode.textContent = String(data.totalVisits || 0);
   updatedAtNode.textContent = formatDate(data.generatedAt);

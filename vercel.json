@@ -4,6 +4,14 @@
   "framework": null,
   "rewrites": [
     {
+      "source": "/design-parade-2027",
+      "destination": "/design-parade-2027.html"
+    },
+    {
+      "source": "/admin",
+      "destination": "/admin.html"
+    },
+    {
       "source": "/pralong.html",
       "destination": "/api/pralong"
     },
