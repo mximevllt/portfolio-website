@@ -284,9 +284,10 @@ function renderDesignParadeVisits(data) {
   const visits = (data.latestEvents || []).filter(event => {
     if (event.event_type === "leave") return false;
     try {
-      return /^\/design-parade-2027(?:\.html|\/)?$/.test(
-        new URL(event.page_path || "", "https://portfolio.local").pathname
-      );
+      const url = new URL(event.page_path || "", "https://portfolio.local");
+      return /^\/design-parade-2027(?:\.html|\/)?$/.test(url.pathname)
+        || ((url.pathname === "/" || url.pathname === "/index.html")
+          && url.searchParams.get("visite") === "design-parade");
     } catch {
       return false;
     }
@@ -309,7 +310,7 @@ function renderDesignParadeVisits(data) {
       <td>${clean(formatDuration(leave?.duration_seconds))}</td>
       <td>${metadata.length ? `<details><summary>Informations</summary><dl>${metadata.map(([label, value]) => `<dt>${label}</dt><dd>${clean(value)}</dd>`).join("")}</dl></details>` : "-"}</td>
     </tr>`;
-  }).join("") || '<tr><td colspan="8">Aucune visite Design Parade 2027 enregistrée.</td></tr>';
+  }).join("") || '<tr><td colspan="8">Aucune visite Design Parade 2027 ou via le lien dédié enregistrée.</td></tr>';
 }
 
 function renderRows(data) {
