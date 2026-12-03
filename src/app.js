@@ -11,13 +11,14 @@ const siteHeader = document.querySelector(".site-header");
 
 const projects = [
   {
+    swissOnly: true,
     slug: "perchee-design-parade-2026",
     title: "Perchée",
     badge: "Design Parade 2026",
-    href: "perchee.html",
+    href: "/perchee",
     images: [
       { file: "Perchée 02.jpg", orientation: "portrait" },
-      { file: "Perchée 01.png", orientation: "landscape" },
+      { file: "perchee-bbz.jpg", orientation: "landscape" },
       { file: "Perchée 03.jpg", orientation: "portrait" }
     ]
   },
@@ -184,6 +185,7 @@ function renderProjects() {
   if (!flowingMenu) return;
 
   flowingMenu.innerHTML = projects
+    .filter((project) => !project.swissOnly || window.portfolioShowsPerchee === true)
     .map((project) => {
       const hasGallery = project.images.length ? " has-gallery" : "";
       const hasUnavailableNote = project.note && !project.href ? " has-unavailable-note" : "";

@@ -4,6 +4,26 @@
   "framework": null,
   "rewrites": [
     {
+      "source": "/pralong.html",
+      "destination": "/api/pralong"
+    },
+    {
+      "source": "/pralong",
+      "destination": "/api/pralong"
+    },
+    {
+      "source": "/villa-noailles",
+      "destination": "/api/perchee-fr"
+    },
+    {
+      "source": "/perchee.html",
+      "destination": "/api/perchee-ch"
+    },
+    {
+      "source": "/perchee",
+      "destination": "/api/perchee-ch"
+    },
+    {
       "source": "/newsboard",
       "destination": "https://atelier-continuum.vercel.app/newsboard"
     },
