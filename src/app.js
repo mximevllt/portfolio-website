@@ -88,9 +88,9 @@ const projects = [
     suffix: "- Toulon",
     href: "clocher-saint-louis.html",
     images: [
-      { file: "/assets/clocher-saint-louis/salon.jpg", orientation: "landscape" },
       { file: "/assets/clocher-saint-louis/entree.jpg", orientation: "portrait" },
-      { file: "/assets/clocher-saint-louis/bain-nord.jpg", orientation: "portrait" }
+      { file: "/assets/clocher-saint-louis/salon.jpg", orientation: "landscape" },
+      { file: "/assets/clocher-saint-louis/tringle-sud.jpg", orientation: "portrait" }
     ]
   },
   {
