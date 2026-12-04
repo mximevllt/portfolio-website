@@ -97,7 +97,9 @@ export function getLocation(request) {
   };
 }
 
-export function isExcludedTrackingSource({ city = "", ipMasked = "" } = {}) {
+export function isExcludedTrackingSource({ city = "", ipMasked = "", ipAddress = "", ipHash = "" } = {}) {
+  const excludedHash = ipHash ? hashIp("88.178.108.30") : "";
+  if (ipAddress === "88.178.108.30" || ipAddress === "::ffff:88.178.108.30" || (excludedHash && ipHash === excludedHash)) return true;
   const normalizedCity = String(city).trim().toLocaleLowerCase("en-US");
 
   return normalizedCity === "san jose"
@@ -163,7 +165,16 @@ export function isAuthorized(request) {
   const authHeader = getHeader(request, "authorization") || "";
   const candidate = authHeader.startsWith("Bearer ") ? authHeader.slice(7) : getHeader(request, "x-admin-token") || "";
 
-  if (!token || !candidate) return false;
+  if (!token) return false;
+  const cookie = (getHeader(request, "cookie") || "").split(";").map(v => v.trim()).find(v => v.startsWith("mv_admin="))?.slice(9) || "";
+  const [expires, signature] = cookie.split(".");
+  const validUntil = Number(expires);
+  if (signature && Number.isSafeInteger(validUntil) && validUntil > Date.now()) {
+    const expectedSignature = crypto.createHmac("sha256", token).update(`portfolio-session:${expires}`).digest("hex");
+    const a = Buffer.from(signature), b = Buffer.from(expectedSignature);
+    if (a.length === b.length && crypto.timingSafeEqual(a, b)) return true;
+  }
+  if (!candidate) return false;
 
   const expected = Buffer.from(token);
   const received = Buffer.from(candidate);

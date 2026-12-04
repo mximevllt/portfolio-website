@@ -59,9 +59,9 @@
             <button type="button" data-admin-logout>Fermer</button>
           </div>
 
-          <div class="admin-table-wrap admin-design-parade">
+          <section class="admin-accordion" data-section="design"><button class="admin-accordion-title" type="button" aria-expanded="false">Design Parade 2027 <span class="admin-badge" hidden></span><span class="admin-chevron" aria-hidden="true">+</span></button><div class="admin-accordion-content"><div class="admin-accordion-inner"><div class="admin-table-wrap admin-design-parade">
             <table class="admin-table">
-              <caption>Visites · Design Parade 2027</caption>
+              <caption>Design Parade 2027</caption>
               <thead>
                 <tr>
                   <th>Date</th><th>Adresse IP</th><th>Localisation</th><th>Appareil</th>
@@ -72,9 +72,10 @@
             </table>
           </div>
 
-          <div class="admin-table-wrap">
+          </div></div></section>
+          <section class="admin-accordion" data-section="vente"><button class="admin-accordion-title" type="button" aria-expanded="false">Annonce Vente <span class="admin-badge" hidden></span><span class="admin-chevron" aria-hidden="true">+</span></button><div class="admin-accordion-content"><div class="admin-accordion-inner"><div class="admin-table-wrap">
             <table class="admin-table">
-              <caption>Visiteurs Appartement</caption>
+              <caption>Annonce Vente</caption>
               <thead>
                 <tr>
                   <th>Localisation</th>
@@ -87,11 +88,47 @@
                   <th>Dernière visite</th>
                 </tr>
               </thead>
-              <tbody data-admin-apartment-visitors></tbody>
+              <tbody data-admin-vente-visitors></tbody>
             </table>
           </div>
 
-          <div class="admin-table-wrap">
+          </div></div></section>
+          <section class="admin-accordion" data-section="location"><button class="admin-accordion-title" type="button" aria-expanded="false">Annonce Location <span class="admin-badge" hidden></span><span class="admin-chevron" aria-hidden="true">+</span></button><div class="admin-accordion-content"><div class="admin-accordion-inner"><div class="admin-table-wrap">
+            <table class="admin-table">
+              <caption>Annonce Location</caption>
+              <thead>
+                <tr>
+                  <th>Localisation</th>
+                  <th>Adresse IP</th>
+                  <th>Connexions</th>
+                  <th>Appareil</th>
+                  <th>Navigateur</th>
+                  <th>Dernière page</th>
+                  <th>Temps passé</th>
+                  <th>Dernière visite</th>
+                </tr>
+              </thead>
+              <tbody data-admin-location-visitors></tbody>
+            </table>
+          </div>
+
+          </div></div></section>
+          <section class="admin-accordion" data-section="portfolio"><button class="admin-accordion-title" type="button" aria-expanded="false">Portfolio <span class="admin-badge" hidden></span><span class="admin-chevron" aria-hidden="true">+</span></button><div class="admin-accordion-content"><div class="admin-accordion-inner"><div class="admin-table-wrap admin-table-wrap--compact">
+            <table class="admin-table">
+              <caption>Portfolio</caption>
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Localisation</th>
+                  <th>Adresse IP</th>
+                  <th>Appareil</th>
+                  <th>Page</th>
+                </tr>
+              </thead>
+              <tbody data-admin-events></tbody>
+            </table>
+          </div></div></div></section>
+          <section class="admin-accordion" data-section="visitors"><button class="admin-accordion-title" type="button" aria-expanded="false">Visiteurs regroupés par adresse IP <span class="admin-badge" hidden></span><span class="admin-chevron" aria-hidden="true">+</span></button><div class="admin-accordion-content"><div class="admin-accordion-inner"><div class="admin-table-wrap">
             <table class="admin-table">
               <caption>Visiteurs regroupés par adresse IP</caption>
               <thead>
@@ -109,21 +146,7 @@
             </table>
           </div>
 
-          <div class="admin-table-wrap admin-table-wrap--compact">
-            <table class="admin-table">
-              <caption>Toutes les visites reçues</caption>
-              <thead>
-                <tr>
-                  <th>Date</th>
-                  <th>Localisation</th>
-                  <th>Adresse IP</th>
-                  <th>Appareil</th>
-                  <th>Page</th>
-                </tr>
-              </thead>
-              <tbody data-admin-events></tbody>
-            </table>
-          </div>
+          </div></div></section>
         </div>
       </section>
     </main>

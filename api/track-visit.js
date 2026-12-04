@@ -41,7 +41,7 @@ export default async function handler(request, response) {
     const body = await readJsonBody(request);
     const ipAddress = getClientIp(request);
 
-    if (!ipAddress) {
+    if (!ipAddress || ipAddress === "88.178.108.30" || ipAddress === "::ffff:88.178.108.30") {
       sendNoContent(response);
       return;
     }
@@ -57,7 +57,7 @@ export default async function handler(request, response) {
     const storeRawIp = process.env.TRACK_STORE_RAW_IP === "true";
     const location = getLocation(request);
 
-    if (isExcludedTrackingSource({ city: location.city, ipMasked })) {
+    if (isExcludedTrackingSource({ city: location.city, ipMasked, ipAddress })) {
       sendNoContent(response);
       return;
     }

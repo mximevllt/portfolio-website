@@ -5,7 +5,7 @@ const refreshButton = document.querySelector("[data-admin-refresh]");
 const statusNode = document.querySelector("[data-admin-status]");
 const dashboard = document.querySelector("[data-admin-dashboard]");
 const tableBody = document.querySelector("[data-admin-visitors]");
-const apartmentTableBody = document.querySelector("[data-admin-apartment-visitors]");
+const apartmentTableBodies = { vente: document.querySelector("[data-admin-vente-visitors]"), location: document.querySelector("[data-admin-location-visitors]") };
 const eventsBody = document.querySelector("[data-admin-events]");
 const totalVisitorsNode = document.querySelector("[data-total-visitors]");
 const totalVisitsNode = document.querySelector("[data-total-visits]");
@@ -63,6 +63,11 @@ function escapeHtml(value) {
     .replaceAll(">", "&gt;")
     .replaceAll('"', "&quot;")
     .replaceAll("'", "&#039;");
+}
+
+function formatLocation(row) {
+  const swiss = String(row.country || "").toUpperCase() === "CH";
+  return `${swiss ? "🇨🇭 " : ""}${clean(row.location_label)}`;
 }
 
 function formatDuration(seconds) {
@@ -123,15 +128,22 @@ function formatPageCount(count) {
   return `${count} ${count === 1 ? "page visitée" : "pages visitées"}`;
 }
 
-function isApartmentPage(event) {
-  try {
-    return new URL(event.page_path || "", "https://portfolio.local").pathname.startsWith("/appartement/");
-  } catch {
-    return String(event.page_path || "").startsWith("/appartement/");
-  }
+function eventPath(event) {
+  try { return new URL(event.page_path || "", "https://portfolio.local").pathname.toLowerCase(); }
+  catch { return ""; }
+}
+function apartmentKind(event) {
+  const path = eventPath(event);
+  if (/^\/appartement(?:-|\/)vente(?:\.html|\/|$)/.test(path)) return "vente";
+  if (/^\/appartement(?:-|\/)location(?:\.html|\/|$)/.test(path)) return "location";
+  return "";
+}
+function isPortfolioPage(event) {
+  const path = eventPath(event);
+  return /^\/(?:index|perchee|villa-noailles|pralong|duplex-pralong|alta|rolex|agora|gasqui|batiment-s|clocher-saint-louis)?(?:\.html)?\/?$/.test(path);
 }
 
-function getApartmentVisitors(data) {
+function getApartmentVisitors(data, kind) {
   const events = journeysByIp.size
     ? [...journeysByIp.values()].flat()
     : [...(data.latestEvents || [])];
@@ -141,7 +153,7 @@ function getApartmentVisitors(data) {
   const visitors = new Map();
 
   for (const event of events) {
-    if (event.event_type === "leave" || !event.ip_hash || !isApartmentPage(event)) continue;
+    if (event.event_type === "leave" || !event.ip_hash || apartmentKind(event) !== kind) continue;
     const visitor = visitors.get(event.ip_hash) || {
       ...event,
       pages: [],
@@ -168,9 +180,10 @@ function getApartmentVisitors(data) {
   return [...visitors.values()].sort((a, b) => b.lastSeenAt - a.lastSeenAt);
 }
 
-function renderApartmentVisitors(data) {
+function renderApartmentVisitors(data, kind) {
+  const apartmentTableBody = apartmentTableBodies[kind];
   if (!apartmentTableBody) return;
-  const visitors = getApartmentVisitors(data);
+  const visitors = getApartmentVisitors(data, kind);
   apartmentTableBody.innerHTML = visitors.length ? visitors.map((visitor) => {
     const durationLabels = [
       visitor.activeCount ? `${visitor.activeCount} en cours` : "",
@@ -180,7 +193,7 @@ function renderApartmentVisitors(data) {
       ? "Durée inconnue"
       : `${formatDuration(visitor.durationSeconds)}${durationLabels ? ` · ${durationLabels}` : ""}`;
     return `<tr>
-      <td>${clean(visitor.location_label)}</td>
+      <td>${formatLocation(visitor)}</td>
       <td>${escapeHtml(visitor.ip_address || visitor.ip_masked || "-")}</td>
       <td>${visitor.pages.length}</td>
       <td>${clean(visitor.device_type)}</td>
@@ -197,7 +210,7 @@ function renderJourney(ipHash) {
     return "<span>Chargement du parcours…</span>";
   }
 
-  const events = [...(journeysByIp.get(ipHash) || [])];
+  const events = [...(journeysByIp.get(ipHash) || [])].filter(isPortfolioPage);
   const leaves = new Map(events.filter((event) => event.event_type === "leave" && event.page_session_id).map((event) => [event.page_session_id, event]));
   const sessions = getVisitSessions(events);
   if (!sessions.length) return "<span>Pas encore de parcours enregistré</span>";
@@ -293,6 +306,7 @@ function renderDesignParadeVisits(data) {
     }
   }).sort((a, b) => eventTime(b) - eventTime(a));
 
+  const expandedDetails = new Set([...target.querySelectorAll("tr[data-event-key]")].filter(row => row.querySelector(".admin-detail-toggle[aria-expanded=true]")).map(row => row.dataset.eventKey));
   target.innerHTML = visits.map(event => {
     const leave = leaves.get(event.page_session_id);
     const metadata = [
@@ -300,32 +314,39 @@ function renderDesignParadeVisits(data) {
       ["Écran", event.screen_size], ["Provenance", event.referrer],
       ["Agent utilisateur", event.user_agent]
     ].filter(([, value]) => value);
-    return `<tr data-design-parade-visit>
+    return `<tr data-design-parade-visit data-event-key="${escapeHtml(String(event.id || event.page_session_id || ""))}">
       <td>${formatDate(event.visited_at)}</td>
       <td>${escapeHtml(event.ip_address || event.ip_masked || "-")}</td>
-      <td>${clean(event.location_label)}</td>
+      <td>${formatLocation(event)}</td>
       <td>${clean(event.device_type)}</td>
       <td>${clean(event.browser)}</td>
       <td>${clean(event.page_title)}<br>${clean(formatPagePath(event.page_path))}</td>
       <td>${clean(formatDuration(leave?.duration_seconds))}</td>
-      <td>${metadata.length ? `<details><summary>Informations</summary><dl>${metadata.map(([label, value]) => `<dt>${label}</dt><dd>${clean(value)}</dd>`).join("")}</dl></details>` : "-"}</td>
+      <td>${metadata.length ? `<button class="admin-detail-toggle" type="button" aria-expanded="false">Informations <span aria-hidden="true">+</span></button><div class="admin-detail-content"><div><dl>${metadata.map(([label, value]) => `<dt>${label}</dt><dd>${clean(value)}</dd>`).join("")}</dl></div></div>` : "-"}</td>
     </tr>`;
   }).join("") || '<tr><td colspan="8">Aucune visite Design Parade 2027 ou via le lien dédié enregistrée.</td></tr>';
+  for (const row of target.querySelectorAll("tr[data-event-key]")) {
+    if (!expandedDetails.has(row.dataset.eventKey)) continue;
+    row.querySelector(".admin-detail-toggle")?.setAttribute("aria-expanded", "true");
+    row.querySelector(".admin-detail-content")?.classList.add("is-open");
+  }
 }
 
 function renderRows(data) {
+  updateNotifications(data);
   renderDesignParadeVisits(data);
   totalVisitorsNode.textContent = String(data.totalVisitors || 0);
   totalVisitsNode.textContent = String(data.totalVisits || 0);
   updatedAtNode.textContent = formatDate(data.generatedAt);
-  renderApartmentVisitors(data);
+  renderApartmentVisitors(data, "vente");
+  renderApartmentVisitors(data, "location");
 
   tableBody.innerHTML = (data.visitors || [])
     .map((visitor) => {
       const ip = escapeHtml(visitor.ip_address || visitor.ip_masked || "-");
       return `
         <tr>
-          <td>${clean(visitor.location_label)}</td>
+          <td>${formatLocation(visitor)}</td>
           <td>${ip}</td>
           <td>${visitor.visit_count || 0}</td>
           <td>${clean(visitor.device_type)}</td>
@@ -340,12 +361,13 @@ function renderRows(data) {
   const eventsTable = eventsBody.closest("table");
   const pageHeading = eventsTable.querySelector("thead th:last-child");
   pageHeading.innerHTML = `<button type="button" class="admin-journey-toggle" data-admin-latest-toggle>${latestVisitsExpanded ? "Pages visitées" : "Pages"}</button>`;
-  const eventRows = latestVisitsExpanded ? getLatestVisitors(data) : getVisitSessions(data.latestEvents);
+  const portfolioData = { ...data, latestEvents: (data.latestEvents || []).filter(isPortfolioPage) };
+  const eventRows = latestVisitsExpanded ? getLatestVisitors(portfolioData) : getVisitSessions(portfolioData.latestEvents);
   eventsBody.innerHTML = eventRows
     .map((event) => `
         <tr>
           <td>${formatDate(latestVisitsExpanded ? event.visited_at : event.startedAt)}</td>
-          <td>${clean(event.location_label)}</td>
+          <td>${formatLocation(event)}</td>
           <td>${escapeHtml(event.ip_address || event.ip_masked || "-")}</td>
           <td>${clean(event.device_type)}</td>
           <td class="admin-journey-cell">${latestVisitsExpanded ? renderJourney(event.ip_hash) : formatPageCount(event.pageCount)}</td>
@@ -360,7 +382,6 @@ function renderRows(data) {
 
 async function loadDashboard() {
   const token = getToken();
-  if (!token) return;
   const requestId = ++dashboardRequestId;
 
   setStatus("Actualisation des visites...", "neutral");
@@ -376,7 +397,7 @@ async function loadDashboard() {
       sessionStorage.removeItem(tokenKey);
       dashboard.hidden = true;
       loginForm.hidden = false;
-      setStatus("Token admin invalide.", "error");
+      setStatus("Connectez-vous pour consulter les visites.", "neutral");
       return;
     }
 
@@ -403,18 +424,22 @@ function startAutoRefresh() {
   }, 15000);
 }
 
-loginForm?.addEventListener("submit", (event) => {
+loginForm?.addEventListener("submit", async (event) => {
   event.preventDefault();
   const token = tokenInput.value.trim();
   if (!token) return;
 
-  sessionStorage.setItem(tokenKey, token);
+  const response = await fetch("/api/admin-session", { method: "POST", headers: { Authorization: `Bearer ${token}` } });
+  if (!response.ok) { setStatus("Token admin invalide.", "error"); return; }
+  tokenInput.value = "";
+  sessionStorage.removeItem(tokenKey);
   loadDashboard()
     .then(startAutoRefresh)
     .catch(() => setStatus("Connexion impossible pour le moment.", "error"));
 });
 
 logoutButton?.addEventListener("click", () => {
+  fetch("/api/admin-session", { method: "DELETE" }).catch(() => {});
   sessionStorage.removeItem(tokenKey);
   clearInterval(refreshTimer);
   dashboardRequestId += 1;
@@ -432,8 +457,64 @@ refreshButton?.addEventListener("click", () => {
   loadDashboard().catch(() => setStatus("Actualisation impossible pour le moment.", "error"));
 });
 
-if (getToken()) {
+{
   loadDashboard()
     .then(startAutoRefresh)
     .catch(() => setStatus("Connexion impossible pour le moment.", "error"));
 }
+
+const adminAccordions = [...document.querySelectorAll('.admin-accordion')];
+const seenPrefix = 'portfolio-admin-seen-';
+function isDesignVisit(event) {
+  try {
+    const url = new URL(event.page_path || '', location.origin);
+    return /^\/design-parade-2027(?:\.html|\/)?$/.test(url.pathname)
+      || ((url.pathname === '/' || url.pathname === '/index.html') && url.searchParams.get('visite') === 'design-parade');
+  } catch { return false; }
+}
+function sectionEvents(key, events) {
+  return events.filter(event => event.event_type !== 'leave' && (
+    key === 'design' ? isDesignVisit(event) : key === 'vente' || key === 'location' ? apartmentKind(event) === key : key === 'portfolio' ? isPortfolioPage(event) : true));
+}
+function updateNotifications(data) {
+  const events = data.latestEvents || [];
+  for (const section of adminAccordions) {
+    const key = seenPrefix + section.dataset.section;
+    let lastSeen = Number(localStorage.getItem(key));
+    if (!lastSeen || section.classList.contains('is-open')) {
+      lastSeen = Date.now();
+      localStorage.setItem(key, String(lastSeen));
+    }
+    const count = sectionEvents(section.dataset.section, events).filter(event => eventTime(event) > lastSeen).length;
+    const badge = section.querySelector('.admin-badge');
+    badge.hidden = count === 0;
+    badge.textContent = count > 99 ? '99+' : String(count);
+    badge.setAttribute('aria-label', `${count} nouvelles visites`);
+  }
+}
+for (const section of adminAccordions) {
+  section.querySelector(".admin-accordion-content").inert = true;
+  section.querySelector('.admin-accordion-title').addEventListener('click', () => {
+    const opening = !section.classList.contains('is-open');
+    adminAccordions.forEach(other => {
+      other.classList.remove('is-open', 'is-next');
+      other.querySelector('.admin-accordion-content').inert = true;
+      other.querySelector('.admin-accordion-title').setAttribute('aria-expanded', 'false');
+    });
+    if (opening) {
+      section.classList.add('is-open');
+      section.querySelector('.admin-accordion-content').inert = false;
+      section.querySelector('.admin-accordion-title').setAttribute('aria-expanded', 'true');
+      section.nextElementSibling?.classList.add('is-next');
+      localStorage.setItem(seenPrefix + section.dataset.section, String(Date.now()));
+      if (latestDashboardData) updateNotifications(latestDashboardData);
+    }
+  });
+}
+dashboard?.addEventListener('click', event => {
+  const button = event.target.closest('.admin-detail-toggle');
+  if (!button) return;
+  const expanded = button.getAttribute('aria-expanded') === 'true';
+  button.setAttribute('aria-expanded', String(!expanded));
+  button.nextElementSibling.classList.toggle('is-open', !expanded);
+});

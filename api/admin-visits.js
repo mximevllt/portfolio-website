@@ -1,7 +1,7 @@
 import { isAuthorized, isExcludedTrackingSource, isRobotUserAgent, sendJson, supabaseRequest } from "../server/tracking-utils.js";
 
 function isVisibleTrackingRow(row) {
-  return !isExcludedTrackingSource({ city: row?.city, ipMasked: row?.ip_masked })
+  return !isExcludedTrackingSource({ city: row?.city, ipMasked: row?.ip_masked, ipAddress: row?.ip_address, ipHash: row?.ip_hash })
     && row?.device_type !== "Robot"
     && !isRobotUserAgent(row?.user_agent);
 }
