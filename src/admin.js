@@ -20,6 +20,7 @@ let journeyRequestId = 0;
 let dashboardRequestId = 0;
 let journeysLoading = false;
 const VISIT_GAP_MS = 5 * 60 * 1000;
+const VISIT_HISTORY_CUTOFF = Date.parse("2026-12-04T12:16:13Z");
 
 function getToken() {
   return sessionStorage.getItem(tokenKey) || "";
@@ -128,6 +129,8 @@ function formatPageCount(count) {
   return `${count} ${count === 1 ? "page visitée" : "pages visitées"}`;
 }
 
+function isAfterHistoryCutoff(event) { return eventTime(event) >= VISIT_HISTORY_CUTOFF; }
+
 function eventPath(event) {
   try { return new URL(event.page_path || "", "https://portfolio.local").pathname.toLowerCase(); }
   catch { return ""; }
@@ -153,7 +156,7 @@ function getApartmentVisitors(data, kind) {
   const visitors = new Map();
 
   for (const event of events) {
-    if (event.event_type === "leave" || !event.ip_hash || apartmentKind(event) !== kind) continue;
+    if (event.event_type === "leave" || !event.ip_hash || apartmentKind(event) !== kind || !isAfterHistoryCutoff(event)) continue;
     const visitor = visitors.get(event.ip_hash) || {
       ...event,
       pages: [],
@@ -210,7 +213,7 @@ function renderJourney(ipHash) {
     return "<span>Chargement du parcours…</span>";
   }
 
-  const events = [...(journeysByIp.get(ipHash) || [])].filter(isPortfolioPage);
+  const events = [...(journeysByIp.get(ipHash) || [])].filter(event => isPortfolioPage(event) && (!isDesignVisit(event) || isAfterHistoryCutoff(event)));
   const leaves = new Map(events.filter((event) => event.event_type === "leave" && event.page_session_id).map((event) => [event.page_session_id, event]));
   const sessions = getVisitSessions(events);
   if (!sessions.length) return "<span>Pas encore de parcours enregistré</span>";
@@ -295,15 +298,8 @@ function renderDesignParadeVisits(data) {
     .filter(event => event.event_type === "leave" && event.page_session_id)
     .map(event => [event.page_session_id, event]));
   const visits = (data.latestEvents || []).filter(event => {
-    if (event.event_type === "leave") return false;
-    try {
-      const url = new URL(event.page_path || "", "https://portfolio.local");
-      return /^\/design-parade-2027(?:\.html|\/)?$/.test(url.pathname)
-        || ((url.pathname === "/" || url.pathname === "/index.html")
-          && url.searchParams.get("visite") === "design-parade");
-    } catch {
-      return false;
-    }
+    if (event.event_type === "leave" || !isAfterHistoryCutoff(event)) return false;
+    return isDesignVisit(event);
   }).sort((a, b) => eventTime(b) - eventTime(a));
 
   const expandedDetails = new Set([...target.querySelectorAll("tr[data-event-key]")].filter(row => row.querySelector(".admin-detail-toggle[aria-expanded=true]")).map(row => row.dataset.eventKey));
@@ -342,6 +338,10 @@ function renderRows(data) {
   renderApartmentVisitors(data, "location");
 
   tableBody.innerHTML = (data.visitors || [])
+    .filter(visitor => {
+      const page = { page_path: visitor.last_page_path };
+      return isAfterHistoryCutoff({ visited_at: visitor.last_seen }) || (!apartmentKind(page) && !isDesignVisit(page));
+    })
     .map((visitor) => {
       const ip = escapeHtml(visitor.ip_address || visitor.ip_masked || "-");
       return `
@@ -361,7 +361,7 @@ function renderRows(data) {
   const eventsTable = eventsBody.closest("table");
   const pageHeading = eventsTable.querySelector("thead th:last-child");
   pageHeading.innerHTML = `<button type="button" class="admin-journey-toggle" data-admin-latest-toggle>${latestVisitsExpanded ? "Pages visitées" : "Pages"}</button>`;
-  const portfolioData = { ...data, latestEvents: (data.latestEvents || []).filter(isPortfolioPage) };
+  const portfolioData = { ...data, latestEvents: (data.latestEvents || []).filter(event => isPortfolioPage(event) && (!isDesignVisit(event) || isAfterHistoryCutoff(event))) };
   const eventRows = latestVisitsExpanded ? getLatestVisitors(portfolioData) : getVisitSessions(portfolioData.latestEvents);
   eventsBody.innerHTML = eventRows
     .map((event) => `
@@ -468,13 +468,13 @@ const seenPrefix = 'portfolio-admin-seen-';
 function isDesignVisit(event) {
   try {
     const url = new URL(event.page_path || '', location.origin);
-    return /^\/design-parade-2027(?:\.html|\/)?$/.test(url.pathname)
+    return /^\/(?:design-parade-2027(?:\.html|\/)?|villa-noailles(?:\.html|\/)?|perchee(?:\.html|\/)?)$/.test(url.pathname)
       || ((url.pathname === '/' || url.pathname === '/index.html') && url.searchParams.get('visite') === 'design-parade');
   } catch { return false; }
 }
 function sectionEvents(key, events) {
   return events.filter(event => event.event_type !== 'leave' && (
-    key === 'design' ? isDesignVisit(event) : key === 'vente' || key === 'location' ? apartmentKind(event) === key : key === 'portfolio' ? isPortfolioPage(event) : true));
+    key === 'design' ? isDesignVisit(event) && isAfterHistoryCutoff(event) : key === 'vente' || key === 'location' ? apartmentKind(event) === key && isAfterHistoryCutoff(event) : key === 'portfolio' ? isPortfolioPage(event) && (!isDesignVisit(event) || isAfterHistoryCutoff(event)) : true));
 }
 function updateNotifications(data) {
   const events = data.latestEvents || [];
