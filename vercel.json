@@ -4,6 +4,14 @@
   "framework": null,
   "rewrites": [
     {
+      "source": "/appartement-saint-louis",
+      "destination": "/appartement-saint-louis/index.html"
+    },
+    {
+      "source": "/appartement-saint-louis/assets/:path*",
+      "destination": "https://appartement-equerre-plan.vercel.app/assets/:path*"
+    },
+    {
       "source": "/design-parade-2027",
       "destination": "/design-parade-2027.html"
     },

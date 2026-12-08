@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="theme-color" content="#382b2b">
+  <meta name="description" content="Appartement rénové à vendre à Toulon, près de la porte principale de l’Arsenal. 68,14 m² Carrez, deux chambres et deux salles d’eau.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <title>Appartement à vendre près de l’Arsenal de Toulon — Équerre</title>
+  <style>
+    :root{--paper:#f7f2ea;--ink:#382b2b;--muted:#776c63;--line:rgba(56,43,43,.2);--accent:#a66a4f;--white:#fbf8f2}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--paper);color:var(--ink);font-family:Montserrat,Arial,sans-serif}
+    a{color:inherit}
+    .page{width:min(100% - 56px,1440px);margin:auto;padding:28px 0 54px}
+    .top{display:flex;justify-content:space-between;gap:20px;align-items:center;padding:0 0 15px;border-bottom:1px solid var(--line)}
+    .eyebrow{font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted)}
+    .hero{display:grid;grid-template-columns:minmax(300px,.82fr) minmax(480px,1.18fr);gap:clamp(32px,6vw,92px);align-items:center;padding:clamp(38px,7vw,96px) 0 72px}
+    .hero-copy{max-width:600px;padding:0 0 0 clamp(0px,3vw,42px)}
+    .hero h1{font-size:clamp(38px,5vw,74px);font-weight:500;letter-spacing:-.065em;line-height:.99;margin:24px 0 26px;max-width:10ch}
+    .intro{max-width:43ch;margin:0;color:#625751;font-size:15px;line-height:1.7}
+    .price{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:12px;row-gap:4px;margin:34px 0 26px}
+    .price strong{font-size:clamp(28px,3vw,42px);font-weight:600;letter-spacing:-.035em;white-space:nowrap;flex:0 0 auto}
+    .price span{font-size:13px;color:var(--muted)}
+    .primary{display:inline-flex;align-items:center;justify-content:center;gap:18px;min-height:58px;padding:0 21px;background:var(--ink);color:var(--paper);text-decoration:none;font-size:12px;font-weight:600;letter-spacing:.015em;border-radius:18px;transition:background .2s ease,transform .2s ease}
+    .primary:hover{background:#5b4440;transform:translateY(-2px)}
+    .primary svg{width:16px;height:16px}
+    .hero-figure{position:relative;margin:0;min-width:0}
+    .hero-image{display:block;width:100%;aspect-ratio:1.5;object-fit:cover;object-position:center;border-radius:18px}
+    .figure-index{display:none}
+    .caption{display:none}
+    .facts{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+    .fact{padding:18px 16px 20px;border-right:1px solid var(--line);min-height:84px}.fact:first-child{padding-left:0}.fact:last-child{border-right:0}
+    .fact-label{display:block;margin-bottom:10px;font-size:9px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted)}
+    .fact-value{font-size:14px;font-weight:500;line-height:1.4}
+    .details{display:grid;grid-template-columns:.78fr 1.22fr;gap:clamp(36px,8vw,120px);padding:68px 0 82px}
+    .section-kicker{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 17px}
+    .details h2,.location h2{margin:0;font-size:clamp(24px,3vw,38px);font-weight:500;letter-spacing:-.045em;line-height:1.12}
+    .details-copy{max-width:600px;color:#625751;font-size:14px;line-height:1.75}
+    .details-copy p{margin:0 0 16px}
+    .details-copy p:last-child{margin-bottom:0}
+    .location{border-top:1px solid var(--line);padding:30px 0 0}
+    .location-head{display:flex;justify-content:space-between;gap:24px;align-items:end;margin-bottom:24px}
+    .location-title{display:flex;flex-direction:column;gap:14px}
+    .walk-time{flex:none;text-align:right;font-size:12px;color:var(--muted);line-height:1.6}
+    .walk-time strong{display:block;color:var(--ink);font-size:18px;font-weight:500}
+    .map-card{position:relative;overflow:hidden;background:#e9e5dc;border:1px solid var(--line);min-height:380px;border-radius:18px}
+    .map-svg{display:block;width:100%;height:clamp(320px,47vw,540px)}
+    .map-svg .block{fill:#ded9d0;stroke:#d3cdc2;stroke-width:1}
+    .map-svg .park{fill:#d9dfd1;stroke:#c9d2c0;stroke-width:1}
+    .map-svg .road{fill:none;stroke:#f8f5ef;stroke-width:26;stroke-linecap:round;stroke-linejoin:round}
+    .map-svg .road-edge{fill:none;stroke:#d3cdc2;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round}
+    .map-svg .minor{fill:none;stroke:#f8f5ef;stroke-width:15;stroke-linecap:round;stroke-linejoin:round}
+    .map-svg .route-base{fill:none;stroke:rgba(166,106,79,.22);stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
+    .map-svg .route-line{fill:none;stroke:var(--accent);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1000;stroke-dashoffset:1000}
+    .map-card.is-visible .route-line{animation:route-draw 2.4s cubic-bezier(.45,0,.2,1) .2s forwards}
+    .map-svg text{font-family:Montserrat,Arial,sans-serif;fill:#857b70;font-size:12px;letter-spacing:.08em}
+    .map-svg .place-label{fill:var(--ink);font-size:11px;font-weight:600;letter-spacing:.02em}
+    .map-svg .marker{fill:var(--paper);stroke:var(--accent);stroke-width:2}
+    .map-svg .marker-dot{fill:var(--accent)}
+    .map-svg .north{fill:var(--muted);font-size:10px;font-weight:600}
+    .map-footer{display:flex;justify-content:space-between;gap:24px;padding:14px 0 0;font-size:10px;color:var(--muted)}
+    .map-footer a{text-underline-offset:3px}
+    .bottom{display:flex;justify-content:space-between;gap:20px;padding-top:42px;margin-top:64px;border-top:1px solid var(--line);font-size:10px;color:var(--muted)}.hero-visit{width:100%;margin-top:12px;border-radius:18px}.hero-visit svg{width:17px;height:17px}.fact,.details{border-radius:18px}
+    @keyframes route-draw{to{stroke-dashoffset:0}}
+    @media(max-width:800px){.page{width:min(100% - 36px,620px);padding-top:20px}.hero{grid-template-columns:1fr;gap:40px;padding:44px 0 54px}.hero-copy{padding:0}.hero h1{font-size:clamp(42px,12vw,68px);max-width:11ch}.hero-figure{margin-left:12px}.figure-index{left:-12px}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.fact{border-bottom:1px solid var(--line);min-height:78px;padding:15px 12px}.fact:nth-child(2n){border-right:0}.fact:nth-child(5),.fact:nth-child(6){border-bottom:0}.fact:first-child{padding-left:12px}.details{grid-template-columns:1fr;gap:23px;padding:48px 0 56px}.location-head{align-items:start;flex-direction:column}.walk-time{text-align:left}.map-svg{height:390px}.map-footer{flex-direction:column;gap:9px}.bottom{margin-top:44px;padding-top:24px}}
+    @media(max-width:460px){.page{width:calc(100% - 28px)}.top .eyebrow{font-size:8px;letter-spacing:.11em}.hero{padding-top:38px}.hero h1{margin:17px 0 20px}.intro{font-size:14px}.price{margin:28px 0 23px}.hero-image{aspect-ratio:1.5;object-position:center}.caption{font-size:9px}.fact-label{font-size:8px}.fact-value{font-size:12px}.map-card{min-height:320px}.map-svg{height:320px}.bottom{font-size:9px}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.primary{transition:none}.map-card.is-visible .route-line{animation-duration:.01ms}}
+
+    .facts{border:0;column-gap:clamp(28px,4vw,64px);row-gap:22px}
+    .fact,.fact:first-child,.fact:last-child,.fact:nth-child(2n),.fact:nth-child(5){border:0;border-radius:0;min-height:0;padding:10px 0}
+    @media(max-width:800px){.facts{column-gap:22px;row-gap:18px}.fact,.fact:first-child,.fact:last-child,.fact:nth-child(2n),.fact:nth-child(5){border:0;border-radius:0;min-height:0;padding:12px 0}}
+   .primary{background:linear-gradient(165deg,#58433f,#302425);box-shadow:inset 0 1px 1px #ffffff55,0 6px 16px #382b2b33}
+  @media(max-width:800px){.hero-figure{margin-left:0;width:100%}}
+.price strong .price-unit{font-size:clamp(12px,1.15vw,15px);font-weight:500;letter-spacing:0;white-space:nowrap;color:var(--muted)}
+.visit-slider{position:relative;display:flex;align-items:center;justify-content:center;width:100%;height:58px;margin-top:12px;border-radius:18px;overflow:hidden;background:linear-gradient(165deg,#58433f,#302425);box-shadow:inset 0 1px 1px #ffffff55,0 6px 16px #382b2b33;user-select:none}.visit-label{padding:0 62px;text-align:center;color:var(--paper);font-size:12px;font-weight:600;pointer-events:none;will-change:opacity,filter}.visit-handle{position:absolute;top:0;left:0;display:grid;place-items:center;width:58px;height:58px;padding:0;border:1px solid rgba(255,255,255,.38);border-radius:18px;background:linear-gradient(155deg,rgba(255,255,255,.48),rgba(230,220,209,.19));color:#fff;box-shadow:inset 0 1px 2px #ffffff9c,0 4px 15px #160e0e40;backdrop-filter:blur(18px) saturate(1.3);-webkit-backdrop-filter:blur(18px) saturate(1.3);touch-action:pan-y;cursor:grab;will-change:transform}.visit-handle:active{cursor:grabbing}.visit-handle svg{width:21px;height:21px}.visit-handle:focus-visible{outline:2px solid white;outline-offset:-4px}.visit-slider.is-returning .visit-handle{transition:transform .4s cubic-bezier(.2,.8,.2,1)}.visit-slider.is-returning .visit-label{transition:opacity .35s ease,filter .35s ease}@media(max-width:340px){.visit-label{font-size:10px;padding-inline:58px}}
+.visit-transition{position:fixed;z-index:9999;pointer-events:none;background:linear-gradient(165deg,#58433f,#302425);border-radius:18px;transition:left .72s cubic-bezier(.22,1,.36,1),top .72s cubic-bezier(.22,1,.36,1),width .72s cubic-bezier(.22,1,.36,1),height .72s cubic-bezier(.22,1,.36,1),border-radius .72s ease;will-change:left,top,width,height}.visit-transition.is-covering{left:0!important;top:0!important;width:100vw!important;height:100vh!important;height:100dvh!important;border-radius:0}.visit-slider.is-completing .visit-handle{opacity:0;transition:opacity .2s ease}.visit-slider.is-completing .visit-label{opacity:0!important;filter:blur(8px)!important}
+.visit-slider{border:0;cursor:pointer;font-family:inherit}.visit-slider:focus-visible{outline:3px solid #998479;outline-offset:3px}.visit-label{font-size:14.4px;padding:0 20px}@media(max-width:340px){.visit-label{font-size:12px;padding:0 12px}}
+ .interest-button{width:100%;height:58px;margin-top:10px;border:1px solid #d8ccc0;border-radius:18px;background:linear-gradient(150deg,#fffaf4,#e9ded3);box-shadow:inset 0 1px #fff,0 6px 16px #382b2b25;color:#382b2b;font:600 14.4px Montserrat,sans-serif;cursor:pointer}.interest-panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s ease}.interest-panel.is-open{grid-template-rows:1fr}.interest-inner{overflow:hidden}.interest-inner h2{font-size:21px;margin:24px 0 8px}.interest-inner p{font-size:12px}.contact-fields{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:15px}.contact-fields label{display:grid;gap:6px;font-size:10px;font-weight:600}.contact-fields .full{grid-column:1/-1}.contact-fields input,.contact-fields textarea{width:100%;border:1px solid #d5cbc1;border-radius:11px;padding:12px;background:#fffdfa;color:#382b2b;font:400 16px Montserrat,sans-serif}.contact-fields textarea{min-height:96px;resize:vertical}.contact-send{width:100%;margin-top:16px;padding:15px;border:0;border-radius:14px;background:linear-gradient(160deg,#5b4541,#382b2b);color:white;font:600 12px Montserrat,sans-serif}.contact-trap{position:absolute;left:-10000px}.contact-status{min-height:1.5em}
+.interest-card{position:relative;margin-top:10px;border:1px solid #d8ccc0;border-radius:18px;background:linear-gradient(150deg,#fffaf4,#e9ded3);box-shadow:inset 0 1px #fff,0 6px 16px #382b2b25;overflow:hidden;display:grid;grid-template-rows:0fr;min-height:58px;transition:grid-template-rows .7s cubic-bezier(.22,1,.36,1),min-height .7s cubic-bezier(.22,1,.36,1)}.interest-card.is-open{grid-template-rows:1fr}.interest-card .interest-button{position:absolute;inset:0;width:100%;height:58px;margin:0;background:transparent;border:0;box-shadow:none;z-index:1;opacity:1;filter:blur(0);transition:opacity .25s ease,filter .25s ease}.interest-card.is-open .interest-button{opacity:0;filter:blur(8px);pointer-events:none}.interest-card .interest-panel,.interest-card .interest-panel.is-open{display:block;min-height:0;overflow:hidden;transition:none}.interest-card .interest-inner{padding:22px;opacity:0;filter:blur(8px);transform:translateY(8px);transition:opacity .4s ease,filter .4s ease,transform .4s ease}.interest-card.is-open .interest-inner{opacity:1;filter:blur(0);transform:translateY(0);transition-delay:.15s}.interest-inner h2{margin:10px 0 8px}.interest-close{float:right;width:32px;height:32px;border:0;border-radius:50%;background:#ded2c5;color:#382b2b;font-size:22px;line-height:1;cursor:pointer}@media(prefers-reduced-motion:reduce){.interest-card,.interest-card .interest-inner,.interest-card .interest-button{transition:none!important}}
+
+
+.site-nav{position:fixed;z-index:30;top:0;left:0;right:0;height:66px;display:flex;align-items:center;justify-content:center;padding:0 18px;background:#382b2b;color:#fffbf4}.site-nav-logo{position:absolute;left:50%;top:50%;display:block;width:74px;height:auto;transform:translate(-50%,-50%);line-height:0}.site-nav-logo img{display:block;width:100%;height:auto}.site-nav-back{position:absolute;left:18px;top:50%;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:transparent;color:inherit;transform:translateY(-50%);cursor:pointer}.site-nav-back svg{display:block;width:24px;height:24px;overflow:visible}.site-nav-back:hover{background:rgba(255,255,255,.1)}.site-nav-back:focus-visible,.site-nav-logo:focus-visible{outline:2px solid #fffbf4;outline-offset:3px;border-radius:50%}
+.page{padding-top:94px}@media(max-width:800px){.page{padding-top:84px}}
+</style>
+  <link rel="stylesheet" href="/appartement-saint-louis/carte/equerre-leaflet.css">
+  <link rel="stylesheet" href="/appartement-saint-louis/carte/vente.css">
+<script>
+function saleContactDetails(form) {
+  const details = Object.fromEntries(new FormData(form));
+  details.message = "Annonce Foncia · Vente de l’appartement Équerre\n\n" + details.message;
+  return details;
+}
+</script>
+</head>
+<body>
+  <header class="site-nav" aria-label="Navigation du site"><a class="site-nav-logo" href="/appartement-saint-louis" aria-label="Accueil de l’appartement"><img src="/assets/icone-beige.png" alt="Maxime Vallat"></a></header>
+  <main class="page">
+    <header class="top"><span class="eyebrow">Appartement Équerre · Toulon</span><span class="eyebrow">Vente</span></header>
+    <section class="hero" aria-labelledby="title">
+      <div class="hero-copy">
+        <p class="eyebrow">Centre ancien · À proximité de l’Arsenal</p>
+        <h1 id="title">Appartement à vendre à Toulon.</h1>
+        <p class="intro">Deux chambres et deux salles d’eau dans un appartement rénové de 68,14 m² Carrez, près de la porte principale de la base navale.</p>
+
+      </div>
+      <figure class="hero-figure">
+
+        <img class="hero-image" src="/appartement-saint-louis/assets/annonce/salon-image-generale-de-nuit-image-principale.jpg" alt="Séjour de l’appartement Équerre, avec bibliothèque et rangements"><button type="button" class="visit-slider" id="visit-slider"><span class="visit-label">découvrir l’appartement</span></button><div class="interest-card" id="interest-card"><button class="interest-button" id="interest-button" type="button" aria-expanded="false" aria-controls="interest-panel">Contacter le vendeur</button><div class="interest-panel" id="interest-panel"><div class="interest-inner"><button type="button" class="interest-close" id="interest-close" aria-label="Refermer le formulaire">×</button><span class="kicker">Appartement Équerre</span><h2 id="contact-heading">Une question sur la vente ?</h2><p>Écrivez-moi pour demander des renseignements ou convenir d’une visite.</p><form id="contact-form"><div class="contact-fields"><label>Prénom<input name="firstName" autocomplete="given-name" required maxlength="80"></label><label>Nom<input name="lastName" autocomplete="family-name" required maxlength="80"></label><label class="full">Téléphone<input name="phone" type="tel" autocomplete="tel" required maxlength="32"></label><label class="full">Adresse e-mail<input name="email" type="email" autocomplete="email" required maxlength="254"></label><label class="full">Message<textarea name="message" required maxlength="5000"></textarea></label><label class="contact-trap" aria-hidden="true">Site internet<input name="website" tabindex="-1" autocomplete="off"></label></div><button class="contact-send" type="submit">Envoyer mon message</button><p class="contact-status" id="contact-status" aria-live="polite"></p></form></div></div></div>
+      </figure>
+    </section>
+
+    <section class="facts" aria-label="Caractéristiques du bien">
+      <div class="fact"><span class="fact-label">Surface</span><span class="fact-value">68,14 m² Carrez</span></div>
+      <div class="fact"><span class="fact-label">Chambres</span><span class="fact-value">Deux</span></div>
+      <div class="fact"><span class="fact-label">Salles d’eau</span><span class="fact-value">Deux</span></div>
+      <div class="fact"><span class="fact-label">État</span><span class="fact-value">Rénové</span></div>
+      <div class="fact"><span class="fact-label">Adresse</span><span class="fact-value">6 rue Pierre Semard</span></div>
+    </section>
+
+    <section class="details" aria-labelledby="details-title">
+      <div><p class="section-kicker">Le bien</p><h2 id="details-title">Un point d’ancrage à Toulon</h2></div>
+      <div class="details-copy">
+        <p>Si vous êtes affecté à l’Arsenal, la proximité de la porte principale facilite les trajets à pied et les retours aux horaires décalés. Les commerces du centre ancien et le port sont accessibles à pied, un atout pour le quotidien sans voiture.</p>
+        <p>Les deux chambres et les deux salles d’eau permettent de préserver l’intimité de chacun ou de consacrer la seconde chambre à un bureau ou aux proches de passage. Le séjour dispose de rangements et les WC sont séparés.</p>
+        <p>Chaque chambre et salle d’eau a son propre chauffage, en plus de celui du séjour. La cuisine est équipée d’un four, d’un micro-ondes, d’un lave-vaisselle, d’une plaque de cuisson et d’un réfrigérateur-congélateur. Un lave-linge séchant est installé dans l’entrée.</p>
+      </div>
+    </section>
+
+    <section class="location" aria-labelledby="map-title">
+      <div class="location-head">
+        <div class="location-title"><p class="section-kicker">Le quartier</p><h2 id="map-title">De la place de l’Équerre à l’Arsenal</h2></div>
+        <a class="walking-link" href="https://www.google.com/maps/dir/?api=1&amp;origin=43.122878%2C5.930246&amp;destination=43.122294%2C5.928088&amp;travelmode=walking" target="_blank" rel="noopener noreferrer">Voir l’itinéraire à pied ↗</a>
+      </div>
+      <figure class="arsenal-map-frame">
+        <div id="arsenal-map" aria-label="Carte interactive de l’appartement et de la porte principale de la base navale"></div>
+        <figcaption><span><i></i> 6 rue Pierre Semard, 83000 Toulon</span><span><i></i> Arsenal · porte principale</span></figcaption>
+      </figure>
+    </section>
+
+    <section class="sale-disclosure" aria-labelledby="sale-info">
+      <h2 id="sale-info">Énergie et copropriété</h2>
+      <div class="energy"><span>Énergie D</span><span>Climat B</span></div>
+      <p>DPE du 24 octobre 2025, établi avant rénovation. Dépenses annuelles d’énergie estimées pour un usage standard : 1 280 à 1 760 €, estimation établie sur les années 2021, 2022 et 2023, abonnements compris.</p>
+      <p>Bien soumis au statut de la copropriété. La fiche du syndic recense 7 lots. Quotes-parts appelées au titre du budget prévisionnel : 2 057,50 € en 2023 et 1 956,96 € en 2024, d’après le pré-état daté.</p>
+    </section>
+
+    <p class="sale-disclosure">Les informations sur les risques auxquels ce bien est exposé sont disponibles sur le <a href="https://www.georisques.gouv.fr/">site Géorisques</a>.</p>
+
+    <footer class="bottom"><span>Appartement Équerre · Toulon</span><a href="/appartement-saint-louis/plan.html">Visiter le plan interactif ↗</a></footer>
+  </main>
+  <script>
+(()=>{const track=document.querySelector('#visit-slider');let navigating=false,transitionTimer=0;window.addEventListener('pageshow',()=>{clearTimeout(transitionTimer);document.querySelectorAll('.visit-transition').forEach(cover=>cover.remove());track.classList.remove('is-completing');navigating=false;try{sessionStorage.removeItem('equerreVisitTransition')}catch(_){}});function go(){if(navigating)return;navigating=true;try{sessionStorage.setItem('equerreVisitTransition','1')}catch(_){}if(matchMedia('(prefers-reduced-motion: reduce)').matches){location.href='/appartement-saint-louis/plan.html';return}const rect=track.getBoundingClientRect(),cover=document.createElement('div');cover.className='visit-transition';Object.assign(cover.style,{left:rect.left+'px',top:rect.top+'px',width:rect.width+'px',height:rect.height+'px'});document.body.append(cover);track.classList.add('is-completing');requestAnimationFrame(()=>requestAnimationFrame(()=>cover.classList.add('is-covering')));let navigated=false;function navigate(){if(navigated)return;navigated=true;location.href='/appartement-saint-louis/plan.html'}cover.addEventListener('transitionend',e=>{if(e.propertyName==='width')navigate()});transitionTimer=setTimeout(navigate,950)};track.addEventListener('click',go)})();
+</script><script>const interestButton=document.querySelector('#interest-button'),interestPanel=document.querySelector('#interest-panel'),contactForm=document.querySelector('#contact-form'),contactStatus=document.querySelector('#contact-status');const interestCard=document.querySelector('#interest-card'),interestClose=document.querySelector('#interest-close');function toggleInterest(open){interestCard.classList.toggle('is-open',open);interestPanel.classList.toggle('is-open',open);interestButton.setAttribute('aria-expanded',String(open));interestPanel.inert=!open}interestPanel.inert=true;interestButton.addEventListener('click',()=>toggleInterest(true));interestClose.addEventListener('click',()=>{toggleInterest(false);interestButton.focus()});contactForm.addEventListener('submit',async e=>{e.preventDefault();const button=contactForm.querySelector('[type=submit]');button.disabled=true;contactStatus.textContent='Envoi en cours…';try{const response=await fetch('/newsboard/api/appartement-contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(saleContactDetails(contactForm))});if(!response.ok)throw new Error();contactForm.reset();contactStatus.textContent='Votre message a bien été envoyé.'}catch(_){contactStatus.textContent='L’envoi a échoué. Réessayez dans quelques instants.'}finally{button.disabled=false}});</script><script src="/src/tracking.js"></script>
+<script src="/appartement-saint-louis/carte/equerre-leaflet.js" defer></script>
+<script src="/appartement-saint-louis/carte/vente.js" defer></script>
+</body>
+</html>

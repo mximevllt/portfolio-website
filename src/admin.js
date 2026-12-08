@@ -5,7 +5,11 @@ const refreshButton = document.querySelector("[data-admin-refresh]");
 const statusNode = document.querySelector("[data-admin-status]");
 const dashboard = document.querySelector("[data-admin-dashboard]");
 const tableBody = document.querySelector("[data-admin-visitors]");
-const apartmentTableBodies = { vente: document.querySelector("[data-admin-vente-visitors]"), location: document.querySelector("[data-admin-location-visitors]") };
+const apartmentTableBodies = {
+  vente: document.querySelector("[data-admin-vente-visitors]"),
+  foncia: document.querySelector("[data-admin-foncia-visitors]"),
+  location: document.querySelector("[data-admin-location-visitors]")
+};
 const eventsBody = document.querySelector("[data-admin-events]");
 const totalVisitorsNode = document.querySelector("[data-total-visitors]");
 const totalVisitsNode = document.querySelector("[data-total-visits]");
@@ -137,6 +141,7 @@ function eventPath(event) {
 }
 function apartmentKind(event) {
   const path = eventPath(event);
+  if (/^\/appartement-saint-louis(?:\/|$)/.test(path)) return "foncia";
   if (/^\/appartement(?:-|\/)vente(?:\.html|\/|$)/.test(path)) return "vente";
   if (/^\/appartement(?:-|\/)location(?:\.html|\/|$)/.test(path)) return "location";
   return "";
@@ -334,8 +339,7 @@ function renderRows(data) {
   totalVisitorsNode.textContent = String(data.totalVisitors || 0);
   totalVisitsNode.textContent = String(data.totalVisits || 0);
   updatedAtNode.textContent = formatDate(data.generatedAt);
-  renderApartmentVisitors(data, "vente");
-  renderApartmentVisitors(data, "location");
+  for (const kind of Object.keys(apartmentTableBodies)) renderApartmentVisitors(data, kind);
 
   tableBody.innerHTML = (data.visitors || [])
     .filter(visitor => {
@@ -474,7 +478,7 @@ function isDesignVisit(event) {
 }
 function sectionEvents(key, events) {
   return events.filter(event => event.event_type !== 'leave' && (
-    key === 'design' ? isDesignVisit(event) && isAfterHistoryCutoff(event) : key === 'vente' || key === 'location' ? apartmentKind(event) === key && isAfterHistoryCutoff(event) : key === 'portfolio' ? isPortfolioPage(event) && (!isDesignVisit(event) || isAfterHistoryCutoff(event)) : true));
+    key === 'design' ? isDesignVisit(event) && isAfterHistoryCutoff(event) : Object.hasOwn(apartmentTableBodies, key) ? apartmentKind(event) === key && isAfterHistoryCutoff(event) : key === 'portfolio' ? isPortfolioPage(event) && (!isDesignVisit(event) || isAfterHistoryCutoff(event)) : true));
 }
 function updateNotifications(data) {
   const events = data.latestEvents || [];

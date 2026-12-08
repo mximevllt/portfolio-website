@@ -1,0 +1,19 @@
+.hero h1 {max-width:11ch}
+.walking-link {color:var(--ink);font-size:.85rem;font-weight:600;text-underline-offset:4px}
+.arsenal-map-frame {margin:0;border:1px solid var(--line);border-radius:24px;overflow:hidden;background:#f1e8da}
+#arsenal-map {height:clamp(300px,48vw,470px);background:#e9e0d4;font-family:Montserrat,Arial,sans-serif}
+#arsenal-map .leaflet-tile-pane {filter:saturate(.53) sepia(.23)}
+#arsenal-map .leaflet-control-zoom a {background:#fbf8f2;color:#382b2b}
+.map-marker {display:grid;place-items:center;border:2px solid #fff7ed;border-radius:50%;color:#fff7ed;font-weight:700;background:#794a36;box-shadow:0 3px 11px #382b2b55}
+.map-marker.is-arsenal {background:#382b2b}
+.map-marker:focus-visible {outline:3px solid #fff;outline-offset:3px}
+.map-label {font:600 12px Montserrat,Arial,sans-serif;color:#382b2b;background:#fbf8f2;border-radius:10px;border:1px solid #e0d1c7}
+.arsenal-map-frame figcaption {display:flex;flex-wrap:wrap;gap:10px 24px;padding:14px 18px;color:var(--ink);font-size:.8rem;background:#fbf8f2}
+.arsenal-map-frame figcaption i {display:inline-block;width:9px;height:9px;border-radius:50%;background:#794a36;margin-right:4px}
+.arsenal-map-frame figcaption span+span i {background:#382b2b}
+.sale-disclosure {margin:32px 0;color:var(--muted);font-size:.82rem;line-height:1.65}
+.sale-disclosure a {color:inherit}
+.energy {display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.energy span {padding:5px 10px;border-radius:6px;color:#25211f;background:#e9df73;font-weight:700}
+.energy span+span {background:#b5d4e8}
+@media(max-width:640px) {.location-head {align-items:flex-start;flex-direction:column;gap:10px}}
