@@ -146,5 +146,12 @@
   </main>
   <script src="/src/clocher-plan.js" defer></script>
   <script src="/src/app.js"></script>
+  <script>
+    if (/^\/projet-saint-louis\/?$/.test(window.location.pathname)) {
+      const tracker = document.createElement('script');
+      tracker.src = '/src/tracking.js';
+      document.head.append(tracker);
+    }
+  </script>
 </body>
 </html>

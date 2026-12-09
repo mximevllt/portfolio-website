@@ -7,6 +7,7 @@ const dashboard = document.querySelector("[data-admin-dashboard]");
 const tableBody = document.querySelector("[data-admin-visitors]");
 const apartmentTableBodies = {
   vente: document.querySelector("[data-admin-vente-visitors]"),
+  journalistes: document.querySelector("[data-admin-journalistes-visitors]"),
   foncia: document.querySelector("[data-admin-foncia-visitors]"),
   location: document.querySelector("[data-admin-location-visitors]")
 };
@@ -141,6 +142,7 @@ function eventPath(event) {
 }
 function apartmentKind(event) {
   const path = eventPath(event);
+  if (/^\/projet-saint-louis\/?$/.test(path)) return "journalistes";
   if (/^\/appartement-saint-louis(?:\/|$)/.test(path)) return "foncia";
   if (/^\/appartement(?:-|\/)vente(?:\.html|\/|$)/.test(path)) return "vente";
   if (/^\/appartement(?:-|\/)location(?:\.html|\/|$)/.test(path)) return "location";

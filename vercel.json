@@ -4,6 +4,10 @@
   "framework": null,
   "rewrites": [
     {
+      "source": "/projet-saint-louis",
+      "destination": "/clocher-saint-louis.html"
+    },
+    {
       "source": "/appartement-saint-louis",
       "destination": "/appartement-saint-louis/index.html"
     },
