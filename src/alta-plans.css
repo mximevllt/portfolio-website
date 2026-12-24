@@ -69,6 +69,14 @@
   --alta-line: rgba(56, 43, 43, 0.18);
 }
 
+.agora-gallery .plans-note {
+  max-width: 90ch;
+  margin: 0 0 clamp(20px, 2vw, 32px);
+  font-size: clamp(.85rem, 1vw, 1rem);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
 .agora-gallery .plan-sheet img {
   width: 100%;
   height: auto;
