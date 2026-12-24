@@ -1,5 +1,5 @@
-/* Alta — lien vers les planches et navigation du projet */
-.alta-plans-link,
+/* Alta et Agora — lien vers les planches et navigation du projet */
+:is(.alta-plans-link, .project-plans-link),
 .plans-back {
   display: inline-flex;
   align-items: center;
@@ -10,7 +10,7 @@
   line-height: 1.3;
 }
 
-.alta-plans-link {
+:is(.alta-plans-link, .project-plans-link) {
   position: fixed;
   z-index: 15;
   right: max(clamp(16px, 3vw, 50px), env(safe-area-inset-right));
@@ -21,7 +21,7 @@
   border: 1px solid var(--background);
 }
 
-.alta-plans-link:focus-visible {
+:is(.alta-plans-link, .project-plans-link):focus-visible {
   outline: 2px solid var(--text);
   outline-offset: 2px;
   box-shadow: 0 0 0 2px var(--background);
@@ -32,12 +32,12 @@
   z-index: 21;
 }
 
-:is(.alta-project, .plans-page):not(.menu-open) .site-menu {
+:is(.alta-project, .project-with-plans, .plans-page):not(.menu-open) .site-menu {
   visibility: hidden;
   transition: transform 620ms var(--ease-out), visibility 0s 620ms;
 }
 
-:is(.alta-project, .plans-page).menu-open :is(.alta-plans-link, .plans-back) {
+:is(.alta-project, .project-with-plans, .plans-page).menu-open :is(.alta-plans-link, .project-plans-link, .plans-back) {
   visibility: hidden;
 }
 
@@ -65,6 +65,22 @@
 }
 
 /* Index */
+.agora-gallery {
+  --alta-line: rgba(56, 43, 43, 0.18);
+}
+
+.agora-gallery .plan-sheet img {
+  width: 100%;
+  height: auto;
+}
+
+@media (min-width: 1101px) {
+  .agora-gallery .plans-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+
 .plans-index {
   padding-top: clamp(42px, 4.8vw, 82px);
   padding-bottom: 24px;
@@ -315,8 +331,8 @@ html:has(.plan-viewer[open]) {
 }
 
 @media (max-width: 740px) {
-  .plans-back, .alta-plans-link { font-size: .82rem; gap: 10px; }
-  .alta-plans-link { padding-inline: 14px; }
+  .plans-back, :is(.alta-plans-link, .project-plans-link) { font-size: .82rem; gap: 10px; }
+  :is(.alta-plans-link, .project-plans-link) { padding-inline: 14px; }
   .plans-back__prefix { display: none; }
   .plans-intro { gap: 18px; }
   .plans-intro nav { column-gap: 19px; }
@@ -352,10 +368,10 @@ html:has(.plan-viewer[open]) {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .plans-back svg, .alta-plans-link svg, .plan-viewer svg {
+  .plans-back svg, :is(.alta-plans-link, .project-plans-link) svg, .plan-viewer svg {
     transition: transform 400ms var(--ease-out);
   }
   .plans-back:hover svg, .viewer-prev:hover svg { transform: translateX(-4px); }
-  .alta-plans-link:hover svg, .viewer-next:hover svg { transform: translateX(4px); }
+  :is(.alta-plans-link, .project-plans-link):hover svg, .viewer-next:hover svg { transform: translateX(4px); }
   .viewer-toolbar button:enabled:hover svg { transform: scale(1.13); }
 }

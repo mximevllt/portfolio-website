@@ -7,8 +7,9 @@
     <meta name="description" content="Projet Agora, tiers-lieu de rencontre entre artisans et concepteurs à Toulon." />
     <link rel="icon" type="image/png" href="/assets/favicon.png" />
     <link rel="stylesheet" href="/src/styles.css" />
+    <link rel="stylesheet" href="/src/alta-plans.css" />
   </head>
-  <body class="project-detail-page">
+  <body class="project-detail-page project-with-plans">
     <header class="site-header project-header" data-animate>
       <button class="menu-toggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="siteMenu">
         <span></span>
@@ -24,6 +25,13 @@
         <a href="index.html#contact">Contact</a>
       </nav>
     </header>
+
+    <a class="project-plans-link" href="/agora-plans.html">
+      voir les plans
+      <svg width="26" height="14" viewBox="0 0 26 14" fill="none" stroke="currentColor" aria-hidden="true">
+        <path d="M0 7h25m-6-6 6 6-6 6" />
+      </svg>
+    </a>
 
     <main class="agora-page">
       <section class="agora-hero detail-frame" data-animate>
@@ -138,8 +146,12 @@
           <p>Les documents techniques rendent lisible l'organisation des flux, la relation entre les espaces de vie, les ateliers et les zones de travail. Ils prolongent la logique du projet : faire de la circulation un support d'échange.</p>
         </div>
         <div class="plan-grid">
-          <img src="/assets/projects/agora-plan-01.png" alt="Plan du projet Agora." />
-          <img src="/assets/projects/agora-plan-02.png" alt="Plan complémentaire du projet Agora." />
+          <a href="/agora-plans.html#G01">
+            <img src="/assets/projects/agora-plans/g01.svg" alt="Agrandir le plan d’ensemble d’Agora côté jardin" loading="lazy" />
+          </a>
+          <a href="/agora-plans.html#G04">
+            <img src="/assets/projects/agora-plans/g04.svg" alt="Agrandir le plan du rez-de-chaussée des casemates" loading="lazy" />
+          </a>
         </div>
       </section>
     </main>
