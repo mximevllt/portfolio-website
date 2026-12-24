@@ -1,0 +1,361 @@
+/* Alta — lien vers les planches et navigation du projet */
+.alta-plans-link,
+.plans-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 44px;
+  font-size: .88rem;
+  font-weight: 400;
+  line-height: 1.3;
+}
+
+.alta-plans-link {
+  position: fixed;
+  z-index: 15;
+  right: max(clamp(16px, 3vw, 50px), env(safe-area-inset-right));
+  bottom: calc(clamp(16px, 2.2vw, 36px) + env(safe-area-inset-bottom));
+  padding: 10px 19px;
+  color: var(--background);
+  background: var(--text);
+  border: 1px solid var(--background);
+}
+
+.alta-plans-link:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px var(--background);
+}
+
+.plans-back {
+  margin-left: auto;
+  z-index: 21;
+}
+
+:is(.alta-project, .plans-page):not(.menu-open) .site-menu {
+  visibility: hidden;
+  transition: transform 620ms var(--ease-out), visibility 0s 620ms;
+}
+
+:is(.alta-project, .plans-page).menu-open :is(.alta-plans-link, .plans-back) {
+  visibility: hidden;
+}
+
+.plans-skip {
+  position: fixed;
+  z-index: 50;
+  inset: 12px auto auto 12px;
+  padding: 12px;
+  background: var(--background);
+  transform: translateY(-160%);
+}
+
+.plans-skip:focus {
+  transform: none;
+}
+
+.plans-page :is(a, button):focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+.plans-page .plan-sheet,
+.plans-section {
+  scroll-margin-block: calc(var(--nav-height) + 22px) 28px;
+}
+
+/* Index */
+.plans-index {
+  padding-top: clamp(42px, 4.8vw, 82px);
+  padding-bottom: 24px;
+}
+
+.plans-intro,
+.plans-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 23px 36px;
+}
+
+.plans-intro h1 {
+  font-size: clamp(3.35rem, 6.2vw, 8rem);
+  font-weight: 400;
+  line-height: .96;
+}
+
+.plans-intro nav,
+.plans-footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 clamp(16px, 1.8vw, 32px);
+  font-size: clamp(.82rem, 1vw, 1rem);
+  font-weight: 400;
+}
+
+.plans-intro a,
+.plans-footer a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-underline-offset: .35em;
+}
+
+.plans-index a:not(.plan-sheet):hover {
+  text-decoration: underline;
+}
+
+.plans-section,
+.plans-footer {
+  margin-top: clamp(54px, 6vw, 100px);
+  padding-top: clamp(22px, 2.3vw, 38px);
+  border-top: 1px solid var(--alta-line);
+}
+
+.plans-section h2 {
+  margin: 0 0 clamp(22px, 2vw, 36px);
+  font: 400 clamp(2.2rem, 3.8vw, 5rem)/1 "Gambarino", Georgia, serif;
+}
+
+.plans-section:first-of-type {
+  margin-top: clamp(22px, 2.7vw, 42px);
+}
+
+.plans-section:first-of-type h2 {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.plans-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 36px clamp(18px, 2.1vw, 34px);
+}
+
+#ensemble .plans-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+#details .plans-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.plan-sheet {
+  display: block;
+  min-width: 0;
+  cursor: zoom-in;
+}
+
+.plan-sheet img {
+  background: #fff;
+  outline: 1px solid var(--alta-line);
+  outline-offset: -1px;
+  transition: outline-color 240ms ease;
+}
+
+.plan-caption {
+  margin-top: 14px;
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  font-size: clamp(.87rem, 1.08vw, 1.14rem);
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+.plan-scale,
+.plan-code {
+  flex: none;
+  color: var(--text-soft);
+  font-size: .8rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.plan-scale {
+  font-style: italic;
+  margin-left: auto;
+}
+
+.plan-sheet:hover img,
+.plan-sheet:focus-visible img {
+  outline-color: var(--text);
+}
+
+/* Lecture en plein écran */
+html:has(.plan-viewer[open]) {
+  overflow: hidden;
+}
+
+.plan-viewer {
+  --rail: clamp(56px, 6vw, 102px);
+  --toolbar: calc(60px + env(safe-area-inset-top));
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  border: 0;
+  padding: 0;
+  overflow: hidden;
+  background: var(--text);
+  color: var(--background);
+}
+
+.plan-viewer::backdrop {
+  background: var(--text);
+}
+
+.viewer-toolbar,
+.viewer-info {
+  display: flex;
+  align-items: center;
+}
+
+.viewer-toolbar {
+  height: var(--toolbar);
+  padding: env(safe-area-inset-top) max(10px, 2vw, env(safe-area-inset-right)) 0 max(18px, 3vw, env(safe-area-inset-left));
+}
+
+.viewer-info {
+  min-width: 0;
+  margin-right: auto;
+  gap: clamp(16px, 2vw, 40px);
+  font-weight: 400;
+  font-size: clamp(.9rem, 1.2vw, 1.14rem);
+}
+
+.viewer-count {
+  flex: none;
+  font-size: .84rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.plan-viewer button {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.plan-viewer button:focus-visible {
+  outline-offset: -3px;
+}
+
+.plan-viewer button:disabled {
+  opacity: .35;
+  cursor: default;
+}
+
+.plan-viewer svg {
+  width: 22px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.3px;
+}
+
+.viewer-close {
+  margin-left: clamp(8px, 1.5vw, 24px);
+}
+
+.viewer-stage {
+  position: absolute;
+  inset: var(--toolbar) var(--rail) max(20px, env(safe-area-inset-bottom));
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+
+.viewer-paper {
+  display: grid;
+  place-items: center;
+  width: max-content;
+  min-width: 100%;
+  min-height: 100%;
+}
+
+.viewer-paper img {
+  display: block;
+  background: white;
+  user-select: none;
+  -webkit-user-select: none;
+  transition-property: none;
+  cursor: zoom-in;
+}
+
+.viewer-stage:not(.is-zoomed) { touch-action: pan-y pinch-zoom; }
+.viewer-stage.is-zoomed img { cursor: grab; }
+.viewer-stage.is-dragging img { cursor: grabbing; }
+
+.plan-viewer .viewer-arrow {
+  position: absolute;
+  width: var(--rail);
+  height: 28%;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.viewer-arrow svg { width: clamp(26px, 3vw, 46px); }
+.viewer-prev { left: 0; }
+.viewer-next { right: 0; }
+
+@media (max-width: 1100px) {
+  .plans-grid, #details .plans-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 740px) {
+  .plans-back, .alta-plans-link { font-size: .82rem; gap: 10px; }
+  .alta-plans-link { padding-inline: 14px; }
+  .plans-back__prefix { display: none; }
+  .plans-intro { gap: 18px; }
+  .plans-intro nav { column-gap: 19px; }
+  .plans-intro nav a { min-height: 36px; }
+  .viewer-info { flex-direction: column; align-items: start; gap: 3px; font-size: .8rem; }
+  .viewer-count { font-size: .76rem; }
+  .viewer-close { margin-left: 2px; }
+  .plan-viewer { --toolbar: calc(74px + env(safe-area-inset-top)); }
+}
+
+@media (max-width: 620px) {
+  .plans-grid, #ensemble .plans-grid, #details .plans-grid { grid-template-columns: minmax(0, 1fr); }
+  .plan-caption { margin-top: 11px; }
+}
+
+/* Keep the sheet edge-to-edge in portrait, with arrows just under it. */
+@media (max-aspect-ratio: 1/1) {
+  .viewer-stage { inset-inline: 0; bottom: calc(72px + env(safe-area-inset-bottom)); }
+  .plan-viewer .viewer-arrow {
+    top: auto;
+    bottom: calc(8px + env(safe-area-inset-bottom));
+    transform: none;
+    width: 76px;
+    height: 60px;
+  }
+  .viewer-arrow svg { width: 34px; }
+}
+
+@media (max-height: 520px) and (orientation: landscape) {
+  .plan-viewer { --toolbar: 48px; }
+  .viewer-stage { bottom: max(8px, env(safe-area-inset-bottom)); }
+  .viewer-info { flex-direction: row; align-items: center; gap: 18px; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .plans-back svg, .alta-plans-link svg, .plan-viewer svg {
+    transition: transform 400ms var(--ease-out);
+  }
+  .plans-back:hover svg, .viewer-prev:hover svg { transform: translateX(-4px); }
+  .alta-plans-link:hover svg, .viewer-next:hover svg { transform: translateX(4px); }
+  .viewer-toolbar button:enabled:hover svg { transform: scale(1.13); }
+}
