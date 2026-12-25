@@ -1,4 +1,4 @@
-/* Alta et Agora — lien vers les planches et navigation du projet */
+/* Alta, Agora et Pralong — lien vers les planches et navigation du projet */
 :is(.alta-plans-link, .project-plans-link),
 .plans-back {
   display: inline-flex;
@@ -65,11 +65,11 @@
 }
 
 /* Index */
-.agora-gallery {
+:is(.agora-gallery, .pralong-gallery) {
   --alta-line: rgba(56, 43, 43, 0.18);
 }
 
-.agora-gallery .plans-note {
+:is(.agora-gallery, .pralong-gallery) .plans-note {
   max-width: 90ch;
   margin: 0 0 clamp(20px, 2vw, 32px);
   font-size: clamp(.85rem, 1vw, 1rem);
@@ -77,15 +77,22 @@
   text-wrap: pretty;
 }
 
-.agora-gallery .plan-sheet img {
+:is(.agora-gallery, .pralong-gallery) .plan-sheet img {
   width: 100%;
   height: auto;
 }
 
 @media (min-width: 1101px) {
-  .agora-gallery .plans-grid {
+  :is(.agora-gallery, .pralong-gallery) .plans-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
+
+  .pralong-gallery #electricite .plans-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .pralong-gallery #electricite .plan-sheet { grid-column: span 2; }
+  .pralong-gallery #electricite .plan-sheet:nth-child(-n+2) { grid-column: span 3; }
 }
 
 
