@@ -358,6 +358,11 @@ html:has(.plan-viewer[open]) {
   .plan-viewer { --toolbar: calc(74px + env(safe-area-inset-top)); }
 }
 
+@media (max-width: 365px) {
+  .clocher-plans .plans-back { gap: 5px; font-size: .76rem; }
+  .clocher-plans .plans-back svg { width: 15px; }
+}
+
 @media (max-width: 620px) {
   .plans-grid, #ensemble .plans-grid, #details .plans-grid { grid-template-columns: minmax(0, 1fr); }
   .plan-caption { margin-top: 11px; }
