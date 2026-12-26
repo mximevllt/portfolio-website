@@ -1,4 +1,4 @@
-/* Alta, Agora et Pralong — lien vers les planches et navigation du projet */
+/* Alta, Agora, Pralong et Saint-Louis — lien vers les planches et navigation du projet */
 :is(.alta-plans-link, .project-plans-link),
 .plans-back {
   display: inline-flex;
@@ -65,11 +65,11 @@
 }
 
 /* Index */
-:is(.agora-gallery, .pralong-gallery) {
+:is(.agora-gallery, .pralong-gallery, .clocher-gallery) {
   --alta-line: rgba(56, 43, 43, 0.18);
 }
 
-:is(.agora-gallery, .pralong-gallery) .plans-note {
+:is(.agora-gallery, .pralong-gallery, .clocher-gallery) .plans-note {
   max-width: 90ch;
   margin: 0 0 clamp(20px, 2vw, 32px);
   font-size: clamp(.85rem, 1vw, 1rem);
@@ -77,13 +77,13 @@
   text-wrap: pretty;
 }
 
-:is(.agora-gallery, .pralong-gallery) .plan-sheet img {
+:is(.agora-gallery, .pralong-gallery, .clocher-gallery) .plan-sheet img {
   width: 100%;
   height: auto;
 }
 
 @media (min-width: 1101px) {
-  :is(.agora-gallery, .pralong-gallery) .plans-grid {
+  :is(.agora-gallery, .pralong-gallery, .clocher-gallery) .plans-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
